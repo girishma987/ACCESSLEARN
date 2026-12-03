@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,83 +23,177 @@
         </div>
     </nav>
 
+    <main class="dashboard-section">
 
-    <!-- DASHBOARD SECTION -->
-    <section class="dashboard-section">
-
-        <div class="section-heading">
-            <span class="section-tag">YOUR PROGRESS</span>
-            <h2>Learning Dashboard</h2>
-            <p>
-                Track your study sessions, active study minutes, and daily
-                learning goal progress in one place.
-            </p>
-        </div>
-
-        <!-- SUMMARY CARDS -->
-        <div class="dashboard-container">
-
-            <div class="dashboard-card">
-                <div class="dashboard-icon">📚</div>
-                <h3>Study Sessions</h3>
-                <h2 id="sessionCount">0</h2>
-                <p>Sessions started in your Workspace.</p>
+        <!-- WELCOME SECTION -->
+        <section class="dashboard-welcome">
+            <div>
+                <span class="section-tag">YOUR LEARNING SPACE</span>
+                <h1>Welcome to Your Dashboard</h1>
+                <p>
+                    Every step counts. Keep track of your progress,
+                    stay focused and continue learning at your own pace.
+                </p>
             </div>
 
-            <div class="dashboard-card">
-                <div class="dashboard-icon">⏱️</div>
-                <h3>Study Time</h3>
-                <h2 id="studyMinutes">0 min</h2>
-                <p>Total active reading &amp; study minutes.</p>
+            <div class="dashboard-welcome-icon" aria-hidden="true">
+                🎓
+            </div>
+        </section>
+
+        <!-- PROGRESS OVERVIEW -->
+        <section class="dashboard-overview">
+            <div class="dashboard-title-row">
+                <div>
+                    <h2>Your Progress Overview</h2>
+                    <p>Here's a summary of your learning activity.</p>
+                </div>
+                <span class="dashboard-status">● Progress Tracker</span>
             </div>
 
-            <div class="dashboard-card">
-                <div class="dashboard-icon">🎯</div>
-                <h3>Daily Goal</h3>
-                <h2 id="goalProgress">0%</h2>
-                <p>Completion toward today's target.</p>
+            <div class="dashboard-container">
+
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">📚</div>
+                    <h3>Study Sessions</h3>
+                    <h2 id="sessionCount">0</h2>
+                    <p>Sessions started in your Workspace</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">⏱️</div>
+                    <h3>Total Study Time</h3>
+                    <h2 id="studyMinutes">0 min</h2>
+                    <p>Total tracked study time</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">🎯</div>
+                    <h3>Goal Progress</h3>
+                    <h2 id="goalProgress">0%</h2>
+                    <p>Progress toward your study target</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DAILY GOAL -->
+        <section class="goal-card dashboard-goal-card">
+            <div class="goal-heading">
+                <div>
+                    <span class="goal-label">YOUR DAILY TARGET</span>
+                    <h2>Set Your Study Goal</h2>
+                    <p>Choose a realistic amount of time for your study sessions.</p>
+                </div>
+                <div class="goal-illustration">🏆</div>
             </div>
 
-        </div>
+            <label for="goalInput">Study goal in minutes</label>
 
-        <!-- DAILY GOAL TRACKER -->
-        <div class="goal-card">
-            <h3>Set Your Daily Study Goal</h3>
-            <p>Choose how many minutes you want to study today (1 – 600 minutes).</p>
+            <div class="goal-input-row">
+                <input
+                    type="number"
+                    id="goalInput"
+                    min="1"
+                    max="600"
+                    value="30"
+                    placeholder="Enter minutes"
+                >
+                <button
+                    type="button"
+                    class="primary-button"
+                    onclick="setDailyGoal()"
+                >
+                    Update Goal
+                </button>
+            </div>
 
-            <input
-                type="number"
-                id="goalInput"
-                min="1"
-                max="600"
-                value="30"
-                placeholder="Enter daily goal in minutes (e.g., 30)"
+            <div class="goal-progress-heading">
+                <strong>Your progress</strong>
+                <span id="goalProgressLabel">0% completed</span>
+            </div>
+
+            <div
+                class="progress-bar"
+                role="progressbar"
+                aria-label="Study goal progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="goalProgressBar"
             >
-
-            <button type="button" class="primary-button" onclick="setDailyGoal()">Update Daily Goal</button>
-
-            <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
 
-            <p id="goalMessage">30 more minutes to reach your daily goal. Keep going!</p>
-        </div>
-
-        <!-- MOTIVATION CARD -->
-        <div class="motivation-card">
-            <h3>✨ Daily Encouragement</h3>
-            <p>
-                Consistency matters more than speed. Even 10 focused minutes
-                today moves you forward.
+            <p id="goalMessage" aria-live="polite">
+                Set your goal and start learning at your own pace.
             </p>
-        </div>
+        </section>
 
-        <div class="center-button">
-            <a href="workspace.html" class="btn">Start Studying in Workspace</a>
-        </div>
+        <!-- LEARNING PROFILE -->
+        <section class="dashboard-profile">
+            <div class="dashboard-profile-icon">💜</div>
+            <div>
+                <span class="profile-label">YOUR LEARNING JOURNEY</span>
+                <h2>Learn in the Way That Works for You</h2>
+                <p>
+                    AccessLearn brings accessibility tools and learning
+                    support together so you can study comfortably.
+                </p>
+                <a href="features.html" class="dashboard-text-link">
+                    Explore your learning tools →
+                </a>
+            </div>
+        </section>
 
-    </section>
+        <!-- QUICK ACCESS -->
+        <section class="dashboard-quick-section">
+            <div class="dashboard-title-row">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Continue your learning journey from here.</p>
+                </div>
+            </div>
 
+            <div class="dashboard-quick-grid">
+
+                <a href="workspace.html" class="quick-access-card">
+                    <span class="quick-access-icon">📖</span>
+                    <h3>Open Workspace</h3>
+                    <p>Read notes and use accessibility tools.</p>
+                    <span class="quick-access-link">Start learning →</span>
+                </a>
+
+                <a href="features.html" class="quick-access-card">
+                    <span class="quick-access-icon">✨</span>
+                    <h3>Explore Features</h3>
+                    <p>Discover tools designed for different learning needs.</p>
+                    <span class="quick-access-link">View features →</span>
+                </a>
+
+                <a href="my-learning.html" class="quick-access-card">
+                    <span class="quick-access-icon">🧠</span>
+                    <h3>My Learning</h3>
+                    <p>Choose subjects and learning preferences.</p>
+                    <span class="quick-access-link">Continue learning →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ENCOURAGEMENT -->
+        <section class="motivation-card">
+            <div class="motivation-icon">🌱</div>
+            <div>
+                <h3>Keep Growing, One Step at a Time</h3>
+                <p>
+                    Learning is not a race. Celebrate your progress,
+                    take breaks when needed and keep moving forward.
+                </p>
+            </div>
+        </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
