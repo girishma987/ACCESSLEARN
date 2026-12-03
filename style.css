@@ -1598,3 +1598,13 @@ button:hover,
     transform: translateY(-2px);
     cursor: pointer;
 }
+/* Keyboard Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #7651A8;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
