@@ -1582,3 +1582,19 @@ body.site-contrast textarea::placeholder {
         font-size: 27px;
     }
 }
+/* Smooth website interactions */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Button hover effects */
+button,
+.btn {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    cursor: pointer;
+}
