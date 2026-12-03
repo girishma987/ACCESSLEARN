@@ -1607,3 +1607,327 @@ button:hover,
 .btn:hover {
     cursor: pointer;
 }
+
+/* ==========================================
+   ACCESSLEARN - COMPACT WORKSPACE DESIGN
+========================================== */
+
+/* Workspace page */
+
+.workspace-page {
+    padding-top: 45px;
+}
+
+.workspace-page .section-heading {
+    margin-bottom: 25px;
+}
+
+.workspace-title {
+    max-width: 1100px;
+    margin: 0 auto 22px;
+}
+
+.workspace-title h2 {
+    color: var(--plum);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.workspace-title p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* Compact card grid */
+
+.workspace-card-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.workspace-tool-card {
+    min-width: 0;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(37, 24, 57, 0.045);
+    transition: 0.25s ease;
+}
+
+.workspace-tool-card:hover {
+    border-color: #D3C1EE;
+    box-shadow: 0 8px 22px rgba(37, 24, 57, 0.07);
+}
+
+.workspace-card-wide {
+    grid-column: 1 / -1;
+}
+
+/* Card headings */
+
+.workspace-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.workspace-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-purple);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.workspace-card-heading h3 {
+    color: var(--plum);
+    font-size: 17px;
+    margin: 0 0 3px;
+}
+
+.workspace-card-heading p {
+    color: var(--text);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Workspace labels */
+
+.workspace-tool-card label {
+    display: block;
+    color: var(--plum);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 10px 0 6px;
+}
+
+.workspace-tool-card textarea {
+    width: 100%;
+    min-height: 115px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    resize: vertical;
+    background: #FEFDFF;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.workspace-tool-card textarea:focus {
+    outline: 2px solid #CDB9EB;
+    border-color: var(--primary);
+}
+
+/* Buttons and actions */
+
+.workspace-actions,
+.assistant-edit-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.workspace-actions button,
+.assistant-edit-controls button {
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.workspace-tool-card .primary-button,
+.workspace-tool-card .secondary-button,
+.assistant-container .secondary-button {
+    cursor: pointer;
+}
+
+/* File upload */
+
+.workspace-tool-card .file-upload-box,
+.assistant-container .file-upload-box {
+    padding: 13px;
+    margin: 10px 0;
+}
+
+.workspace-tool-card .file-upload-info,
+.assistant-container .file-upload-info {
+    font-size: 12px;
+}
+
+/* Accessibility controls */
+
+.workspace-tool-card .mode-buttons {
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.workspace-tool-card .mode-buttons button,
+.workspace-tool-card .font-buttons button,
+.workspace-tool-card .speech-buttons button {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.workspace-tool-card .control-status {
+    margin: 5px 0 10px;
+}
+
+.workspace-tool-card .mode-tip {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.workspace-tool-card .voice-select,
+.workspace-tool-card .reading-font-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--plum);
+    font-size: 13px;
+}
+
+.workspace-tool-card .speech-buttons {
+    margin: 10px 0;
+    gap: 8px;
+}
+
+/* Reading area */
+
+.workspace-tool-card .reading-output {
+    margin-top: 12px;
+}
+
+.workspace-tool-card #readingContent {
+    overflow-wrap: anywhere;
+}
+
+/* Study assistant */
+
+.assistant-section {
+    padding: 65px 7%;
+}
+
+.assistant-container {
+    max-width: 1100px;
+    padding: 25px;
+    background: var(--white);
+    box-shadow: 0 5px 20px rgba(37, 24, 57, 0.05);
+}
+
+.assistant-container > textarea {
+    min-height: 150px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.assistant-tools-heading {
+    color: var(--plum);
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.assistant-container .assistant-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.assistant-container .assistant-buttons button {
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.assistant-container .assistant-output {
+    min-height: 130px;
+    margin-top: 22px;
+    padding: 18px;
+    background: var(--background);
+}
+
+.assistant-container .assistant-output p {
+    font-size: 14px;
+}
+
+/* Keep quiz controls readable */
+
+.assistant-output .quiz-card {
+    margin-bottom: 12px;
+}
+
+/* Responsive workspace */
+
+@media (max-width: 900px) {
+    .workspace-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workspace-card-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .workspace-page {
+        padding-top: 30px;
+    }
+
+    .workspace-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-card-wide {
+        grid-column: auto;
+    }
+
+    .workspace-tool-card {
+        padding: 17px;
+    }
+
+    .workspace-actions button {
+        flex: 1 1 100%;
+    }
+
+    .assistant-container {
+        padding: 17px;
+    }
+
+    .assistant-container .assistant-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .assistant-edit-controls button {
+        flex: 1 1 auto;
+    }
+
+    .workspace-title h2 {
+        font-size: 22px;
+    }
+}
+
+/* Accessibility support for compact cards */
+
+body.site-contrast .workspace-tool-card {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+
+body.site-dyslexia .workspace-tool-card {
+    background: #FAF0D4 !important;
+    border-color: #DFC98E !important;
+}
