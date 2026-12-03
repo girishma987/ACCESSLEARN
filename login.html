@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome &amp; Login | AccessLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page-body">
+
+    <main class="login-wrapper">
+        <div class="login-card">
+
+            <div class="login-header">
+                <div class="logo">Access<span>Learn</span></div>
+                <span class="section-tag">LEARNING WITHOUT LIMITS</span>
+                <h1>Welcome! Let's Personalise Your Experience</h1>
+                <p>
+                    Tell us your name and what reading or learning difficulty you face.
+                    The entire website will adapt automatically for you.
+                </p>
+
+                <div class="login-helper-row">
+                    <button type="button" class="secondary-button" onclick="readLoginInstructions()">
+                        🔊 Listen to Instructions
+                    </button>
+                    <button type="button" class="secondary-button" onclick="stopReading()">
+                        🔇 Stop Voice
+                    </button>
+                    <button type="button" class="secondary-button" onclick="toggleLoginContrast()">
+                        🌓 Toggle High Contrast
+                    </button>
+                </div>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+
+                <div class="login-inputs">
+                    <div class="input-group">
+                        <label for="loginName">Your Name *</label>
+                        <input type="text" id="loginName" required placeholder="Enter your name (e.g., Aarav)">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginEmail">Email or Student ID (Optional)</label>
+                        <input type="text" id="loginEmail" placeholder="Enter email or ID (optional)">
+                    </div>
+                </div>
+
+                <label class="need-heading">What difficulty or learning need do you have? *</label>
+
+                <div class="need-grid" role="radiogroup" aria-label="Select your learning or accessibility need">
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="dyslexia" required onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>📖 Dyslexia / Reading Difficulty</strong>
+                            <small>Warm cream screen, wider spacing, and separated lines</small>
+                        </span>
+                    </label>
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="lowvision" onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>👁️ Low Vision / Weak Eyesight</strong>
+                            <small>Extra-large bold text and bigger buttons everywhere</small>
+                        </span>
+                    </label>
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="tts" onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>🔊 Blind / Prefer Audio (Text-to-Speech)</strong>
+                            <small>Automatically speaks instructions &amp; adds voice shortcuts on every page</small>
+                        </span>
+                    </label>
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="contrast" onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>🌓 Light Sensitivity / Contrast Need</strong>
+                            <small>Pure black background with bright white &amp; yellow text</small>
+                        </span>
+                    </label>
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="focus" onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>🎯 ADHD / Focus Difficulty</strong>
+                            <small>Calm layout &amp; line-by-line focus reading mode</small>
+                        </span>
+                    </label>
+
+                    <label class="need-option">
+                        <input type="radio" name="userNeed" value="standard" onchange="announceSelectedNeed(this.value)">
+                        <span class="need-box">
+                            <strong>✨ No Specific Difficulty (Standard)</strong>
+                            <small>Clean default layout with all tools available anytime</small>
+                        </span>
+                    </label>
+
+                </div>
+
+                <button type="submit" class="primary-button login-submit-btn">
+                    Enter AccessLearn →
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

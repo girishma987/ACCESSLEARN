@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning | AccessLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">Access<span>Learn</span></div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="workspace.html">Workspace</a>
+            <a href="my-learning.html" class="active">My Learning</a>
+        </div>
+    </nav>
+
+
+    <!-- PERSONALISED LEARNING SECTION -->
+    <section class="personalised-section">
+
+        <div class="section-heading">
+            <span class="section-tag">PERSONALISED LEARNING</span>
+            <h2>Build Your Custom Study Plan</h2>
+            <p>
+                Select your subject and preferred way of learning to get a
+                tailored activity and daily study routine.
+            </p>
+        </div>
+
+        <div class="personalised-container">
+
+            <div class="selection-card">
+
+                <label for="subjectSelect">Choose Your Subject</label>
+                <select id="subjectSelect">
+                    <option value="">-- Select a Subject --</option>
+                    <option value="C Programming">C Programming</option>
+                    <option value="C++ Programming">C++ Programming</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Data Structures">Data Structures</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                    <option value="Blockchain">Blockchain</option>
+                    <option value="Database Management">Database Management</option>
+                    <option value="Digital Logic">Digital Logic</option>
+                    <option value="Digital Logic and Switching Systems">Digital Logic and Switching Systems</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="English">English</option>
+                    <option value="Social Studies">Social Studies</option>
+                </select>
+
+                <label for="learningSelect">Choose Your Learning Preference</label>
+                <select id="learningSelect">
+                    <option value="">-- Select a Learning Style --</option>
+                    <option value="visual">Visual (Diagrams, Mind Maps &amp; Flowcharts)</option>
+                    <option value="audio">Audio (Listen &amp; Read Aloud)</option>
+                    <option value="reading">Reading &amp; Note-Taking</option>
+                    <option value="practice">Hands-On Practice &amp; Exercises</option>
+                    <option value="step">Step-by-Step Guided Learning</option>
+                    <option value="quiz">Quizzes &amp; Quick Self-Tests</option>
+                    <option value="examples">Real-World Examples</option>
+                    <option value="project">Mini Projects &amp; Application</option>
+                    <option value="flashcards">Flashcards &amp; Quick Revision</option>
+                    <option value="video">Short Educational Videos</option>
+                </select>
+
+                <button type="button" class="primary-button" onclick="getRecommendations()">
+                    Get My Learning Path
+                </button>
+
+                <div class="recommendation-result" id="recommendationResult">
+                    Select a subject and learning preference above, then click "Get My Learning Path" to view your personalised plan.
+                </div>
+
+            </div>
+
+            <div class="center-button">
+                <a href="workspace.html" class="btn">Try This Plan in Workspace</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>AccessLearn</h2>
+        <p>Learning Without Limits.</p>
+        <p>Making education accessible for everyone.</p>
+        <p class="copyright">© 2026 AccessLearn. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

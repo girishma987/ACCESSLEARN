@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AccessLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">Access<span>Learn</span></div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="workspace.html">Workspace</a>
+            <a href="my-learning.html">My Learning</a>
+        </div>
+    </nav>
+
+
+    <!-- DASHBOARD SECTION -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <span class="section-tag">YOUR PROGRESS</span>
+            <h2>Learning Dashboard</h2>
+            <p>
+                Track your study sessions, active study minutes, and daily
+                learning goal progress in one place.
+            </p>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="dashboard-container">
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📚</div>
+                <h3>Study Sessions</h3>
+                <h2 id="sessionCount">0</h2>
+                <p>Sessions started in your Workspace.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">⏱️</div>
+                <h3>Study Time</h3>
+                <h2 id="studyMinutes">0 min</h2>
+                <p>Total active reading &amp; study minutes.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🎯</div>
+                <h3>Daily Goal</h3>
+                <h2 id="goalProgress">0%</h2>
+                <p>Completion toward today's target.</p>
+            </div>
+
+        </div>
+
+        <!-- DAILY GOAL TRACKER -->
+        <div class="goal-card">
+            <h3>Set Your Daily Study Goal</h3>
+            <p>Choose how many minutes you want to study today (1 – 600 minutes).</p>
+
+            <input
+                type="number"
+                id="goalInput"
+                min="1"
+                max="600"
+                value="30"
+                placeholder="Enter daily goal in minutes (e.g., 30)"
+            >
+
+            <button type="button" class="primary-button" onclick="setDailyGoal()">Update Daily Goal</button>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="goalMessage">30 more minutes to reach your daily goal. Keep going!</p>
+        </div>
+
+        <!-- MOTIVATION CARD -->
+        <div class="motivation-card">
+            <h3>✨ Daily Encouragement</h3>
+            <p>
+                Consistency matters more than speed. Even 10 focused minutes
+                today moves you forward.
+            </p>
+        </div>
+
+        <div class="center-button">
+            <a href="workspace.html" class="btn">Start Studying in Workspace</a>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>AccessLearn</h2>
+        <p>Learning Without Limits.</p>
+        <p>Making education accessible for everyone.</p>
+        <p class="copyright">© 2026 AccessLearn. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

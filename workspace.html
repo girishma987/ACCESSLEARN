@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace | AccessLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">Access<span>Learn</span></div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="workspace.html" class="active">Workspace</a>
+            <a href="my-learning.html">My Learning</a>
+        </div>
+    </nav>
+
+
+    <!-- LEARNING WORKSPACE -->
+    <section class="workspace-section" id="workspace">
+
+        <div class="section-heading">
+            <span class="section-tag">ACCESSIBLE WORKSPACE</span>
+            <h2>Customise How You Read &amp; Listen</h2>
+            <p>
+                Upload a file or paste notes below, then pick a reading mode or
+                listen with Text-to-Speech.
+            </p>
+        </div>
+
+        <!-- ACTIVE FEATURE BANNER -->
+        <div class="feature-banner" id="featureBanner">
+            <span id="featureBannerText"></span>
+            <button type="button" class="secondary-button" onclick="loadSampleText()">Load Sample Notes</button>
+        </div>
+
+        <div class="workspace-container">
+
+            <!-- LEFT: ACCESSIBILITY CONTROLS -->
+            <div class="accessibility-card">
+
+                <h3>Reading Modes</h3>
+                <span class="control-status" id="activeModeLabel">Active Mode: Standard</span>
+                <p class="mode-tip" id="modeDescription">Choose a mode below to adapt spacing, size, focus, or contrast.</p>
+
+                <div class="mode-buttons">
+                    <button type="button" class="mode-btn" id="btnDyslexia" onclick="setMode('dyslexia', this)">📖 Dyslexia Mode</button>
+                    <button type="button" class="mode-btn" id="btnLowVision" onclick="setMode('lowvision', this)">👁️ Low Vision</button>
+                    <button type="button" class="mode-btn" id="btnFocus" onclick="setMode('focus', this)">🎯 Focus Mode</button>
+                    <button type="button" class="mode-btn" id="btnContrast" onclick="setMode('contrast', this)">🌓 High Contrast</button>
+                    <button type="button" onclick="resetReading()">🔄 Reset</button>
+                </div>
+
+                <h3>Font Size</h3>
+                <span class="control-status" id="fontSizeLabel">Current Size: 18px</span>
+                <div class="font-buttons">
+                    <button type="button" onclick="changeFont(-2)">A- Smaller</button>
+                    <button type="button" onclick="changeFont(2)">A+ Larger</button>
+                </div>
+
+                <h3>Text-to-Speech</h3>
+                <span class="control-status" id="speechSpeedLabel">Speed: Normal (0.9x)</span>
+
+                <select id="voiceSelect" class="voice-select" aria-label="Choose speaking voice">
+                    <option value="">Default System Voice</option>
+                </select>
+
+                <div class="speech-buttons">
+                    <button type="button" onclick="readAloud()">🔊 Read Aloud</button>
+                    <button type="button" onclick="pauseResumeReading()">⏯ Pause / Resume</button>
+                    <button type="button" onclick="stopReading()">⏹ Stop</button>
+                </div>
+                <div class="speech-buttons">
+                    <button type="button" class="speed-btn" onclick="setSpeechRate(0.7, 'Slow (0.7x)', this)">🐢 Slow</button>
+                    <button type="button" class="speed-btn active" onclick="setSpeechRate(0.9, 'Normal (0.9x)', this)">🙂 Normal</button>
+                    <button type="button" class="speed-btn" onclick="setSpeechRate(1.2, 'Fast (1.2x)', this)">⚡ Fast</button>
+                </div>
+                <p class="tts-status" id="ttsStatus"></p>
+
+            </div>
+
+            <!-- RIGHT: FILE UPLOAD, TEXT INPUT & READING AREA -->
+            <div class="reading-card">
+
+                <h3>Add Study Material</h3>
+
+                <div class="file-upload-box">
+                    <div class="file-upload-info">
+                        <strong>📁 Upload a Study File</strong>
+                        <span id="fileStatus">Supports .txt, .md, .csv, .html, .json files</span>
+                    </div>
+                    <label for="fileInput" class="file-upload-label">Choose File</label>
+                    <input
+                        type="file"
+                        id="fileInput"
+                        class="file-input-hidden"
+                        accept=".txt,.md,.csv,.html,.json,.log"
+                        onchange="handleFileUpload(this, 'studyInput', 'fileStatus', true)"
+                    >
+                </div>
+
+                <textarea id="studyInput" placeholder="Or paste / type your notes, textbook paragraph, or article here..."></textarea>
+
+                <div class="action-row">
+                    <button type="button" class="primary-button" onclick="displayText()">Display &amp; Start Studying</button>
+                    <button type="button" class="secondary-button" onclick="loadSampleText()">Load Sample Text</button>
+                    <button type="button" class="secondary-button" onclick="sendToAssistant()">Send to Study Assistant ↓</button>
+                </div>
+
+                <div class="reading-output" id="readingBox">
+
+                    <!-- READING AREA HEADER WITH FONT SIZE CONTROLS -->
+                    <div class="reading-area-header">
+                        <h3>Reading Area</h3>
+
+                        <div class="reading-font-controls">
+                            <span class="control-status" id="readingAreaFontLabel">18px</span>
+                            <button type="button" onclick="changeFont(-2)" aria-label="Decrease reading font size">A-</button>
+                            <select id="fontSizeSelect" class="reading-font-select" onchange="setExactFont(this.value)" aria-label="Choose reading font size">
+                                <option value="14">14px</option>
+                                <option value="16">16px</option>
+                                <option value="18" selected>18px (Default)</option>
+                                <option value="22">22px (Large)</option>
+                                <option value="26">26px (Extra Large)</option>
+                                <option value="28">28px (Low Vision)</option>
+                                <option value="32">32px</option>
+                                <option value="36">36px</option>
+                            </select>
+                            <button type="button" onclick="changeFont(2)" aria-label="Increase reading font size">A+</button>
+                        </div>
+                    </div>
+
+                    <!-- FOCUS MODE STEPPER -->
+                    <div class="focus-controls" id="focusControls">
+                        <span id="focusLineStatus">Line 1</span>
+                        <div>
+                            <button type="button" class="secondary-button" onclick="moveFocusLine(-1)">◀ Prev Line</button>
+                            <button type="button" class="secondary-button" onclick="moveFocusLine(1)">Next Line ▶</button>
+                        </div>
+                    </div>
+
+                    <div id="readingContent"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDY ASSISTANT & INTERACTIVE QUIZZES -->
+    <section class="assistant-section" id="assistant">
+
+        <div class="section-heading">
+            <span class="section-tag">STUDY ASSISTANT &amp; QUIZZES</span>
+            <h2>Understand Topics &amp; Test Yourself</h2>
+            <p>
+                Upload a file or paste your notes to simplify hard words,
+                summarize key points, or create an interactive quiz.
+            </p>
+        </div>
+
+        <div class="assistant-container">
+
+            <h3>Add Notes for Assistant</h3>
+
+            <div class="file-upload-box">
+                <div class="file-upload-info">
+                    <strong>📁 Upload File for Assistant</strong>
+                    <span id="aiFileStatus">Supports .txt, .md, .csv, .html, .json files</span>
+                </div>
+                <label for="aiFileInput" class="file-upload-label">Choose File</label>
+                <input
+                    type="file"
+                    id="aiFileInput"
+                    class="file-input-hidden"
+                    accept=".txt,.md,.csv,.html,.json,.log"
+                    onchange="handleFileUpload(this, 'aiInput', 'aiFileStatus', false)"
+                >
+            </div>
+
+            <textarea id="aiInput" placeholder="Paste your study paragraph here, upload a file above, or click 'Send to Study Assistant' from Workspace..."></textarea>
+
+            <div class="assistant-buttons">
+                <button type="button" onclick="simplifyText()">✨ Simplify Text</button>
+                <button type="button" onclick="summarizeText()">📝 Short Summary</button>
+                <button type="button" onclick="extractKeyPoints()">📌 Key Points</button>
+                <button type="button" onclick="generateInteractiveQuiz()">❓ Interactive Quiz</button>
+            </div>
+
+            <div class="assistant-output">
+                <h3>Assistant Result</h3>
+                <div id="aiOutput">Your simplified explanation, summary, key points, or interactive quiz will appear here.</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>AccessLearn</h2>
+        <p>Learning Without Limits.</p>
+        <p>Making education accessible for everyone.</p>
+        <p class="copyright">© 2026 AccessLearn. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
