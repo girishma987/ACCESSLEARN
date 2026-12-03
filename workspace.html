@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspace | AccessLearn</title>
+    <title>My Workspace | AccessLearn</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -23,130 +24,229 @@
     </nav>
 
 
-    <!-- LEARNING WORKSPACE -->
+    <!-- PAGE INTRODUCTION -->
+    <section class="section-heading">
+        <p class="hero-tag">YOUR PERSONAL LEARNING SPACE</p>
+        <h1>My Workspace</h1>
+        <p>Read, listen, understand and practise at your own pace.</p>
+    </section>
+
+
+    <!-- FEATURE BANNER -->
+    <section id="featureBanner" class="assistant-card" style="display:none;">
+        <p id="featureBannerText"></p>
+    </section>
+
+
+    <!-- READING WORKSPACE -->
     <section class="workspace-section" id="workspace">
 
         <div class="section-heading">
-            <span class="section-tag">ACCESSIBLE WORKSPACE</span>
-            <h2>Customise How You Read &amp; Listen</h2>
-            <p>
-                Upload a file or paste notes below, then pick a reading mode or
-                listen with Text-to-Speech.
-            </p>
+            <p class="hero-tag">READING SUPPORT</p>
+            <h2>Accessible Reading Workspace</h2>
+            <p>Adjust your reading experience according to your preferences.</p>
         </div>
 
-        <!-- ACTIVE FEATURE BANNER -->
-        <div class="feature-banner" id="featureBanner">
-            <span id="featureBannerText"></span>
-            <button type="button" class="secondary-button" onclick="loadSampleText()">Load Sample Notes</button>
-        </div>
+        <div class="assistant-card">
 
-        <div class="workspace-container">
+            <h3>Enter or Upload Study Material</h3>
 
-            <!-- LEFT: ACCESSIBILITY CONTROLS -->
-            <div class="accessibility-card">
+            <input
+                type="file"
+                id="fileInput"
+                accept=".txt,.md,.csv,.html,.json,.log"
+                onchange="handleFileUpload(this, 'studyInput', 'fileStatus', true)"
+            >
 
-                <h3>Reading Modes</h3>
-                <span class="control-status" id="activeModeLabel">Active Mode: Standard</span>
-                <p class="mode-tip" id="modeDescription">Choose a mode below to adapt spacing, size, focus, or contrast.</p>
+            <p id="fileStatus" aria-live="polite"></p>
 
-                <div class="mode-buttons">
-                    <button type="button" class="mode-btn" id="btnDyslexia" onclick="setMode('dyslexia', this)">📖 Dyslexia Mode</button>
-                    <button type="button" class="mode-btn" id="btnLowVision" onclick="setMode('lowvision', this)">👁️ Low Vision</button>
-                    <button type="button" class="mode-btn" id="btnFocus" onclick="setMode('focus', this)">🎯 Focus Mode</button>
-                    <button type="button" class="mode-btn" id="btnContrast" onclick="setMode('contrast', this)">🌓 High Contrast</button>
-                    <button type="button" onclick="resetReading()">🔄 Reset</button>
-                </div>
+            <textarea
+                id="studyInput"
+                rows="7"
+                placeholder="Enter your study material here..."
+            ></textarea>
 
-                <h3>Font Size</h3>
-                <span class="control-status" id="fontSizeLabel">Current Size: 18px</span>
-                <div class="font-buttons">
-                    <button type="button" onclick="changeFont(-2)">A- Smaller</button>
-                    <button type="button" onclick="changeFont(2)">A+ Larger</button>
-                </div>
+            <div class="assistant-actions">
 
-                <h3>Text-to-Speech</h3>
-                <span class="control-status" id="speechSpeedLabel">Speed: Normal (0.9x)</span>
+                <button type="button" class="primary-button" onclick="loadSampleText()">
+                    Load Sample Text
+                </button>
 
-                <select id="voiceSelect" class="voice-select" aria-label="Choose speaking voice">
-                    <option value="">Default System Voice</option>
-                </select>
+                <button type="button" class="primary-button" onclick="displayText()">
+                    Display Text
+                </button>
 
-                <div class="speech-buttons">
-                    <button type="button" onclick="readAloud()">🔊 Read Aloud</button>
-                    <button type="button" onclick="pauseResumeReading()">⏯ Pause / Resume</button>
-                    <button type="button" onclick="stopReading()">⏹ Stop</button>
-                </div>
-                <div class="speech-buttons">
-                    <button type="button" class="speed-btn" onclick="setSpeechRate(0.7, 'Slow (0.7x)', this)">🐢 Slow</button>
-                    <button type="button" class="speed-btn active" onclick="setSpeechRate(0.9, 'Normal (0.9x)', this)">🙂 Normal</button>
-                    <button type="button" class="speed-btn" onclick="setSpeechRate(1.2, 'Fast (1.2x)', this)">⚡ Fast</button>
-                </div>
-                <p class="tts-status" id="ttsStatus"></p>
+                <button type="button" class="secondary-button" onclick="sendToAssistant()">
+                    Send to Study Assistant
+                </button>
 
             </div>
 
-            <!-- RIGHT: FILE UPLOAD, TEXT INPUT & READING AREA -->
-            <div class="reading-card">
+        </div>
 
-                <h3>Add Study Material</h3>
 
-                <div class="file-upload-box">
-                    <div class="file-upload-info">
-                        <strong>📁 Upload a Study File</strong>
-                        <span id="fileStatus">Supports .txt, .md, .csv, .html, .json files</span>
-                    </div>
-                    <label for="fileInput" class="file-upload-label">Choose File</label>
-                    <input
-                        type="file"
-                        id="fileInput"
-                        class="file-input-hidden"
-                        accept=".txt,.md,.csv,.html,.json,.log"
-                        onchange="handleFileUpload(this, 'studyInput', 'fileStatus', true)"
-                    >
+        <!-- ACCESSIBILITY MODES -->
+        <div class="assistant-card">
+
+            <h3>Reading Preferences</h3>
+
+            <p id="activeModeLabel">Standard Reading</p>
+            <p id="modeDescription">Choose a reading mode below.</p>
+
+            <div class="assistant-actions">
+
+                <button type="button" class="secondary-button mode-button"
+                    onclick="setMode('dyslexia', this)">
+                    Dyslexia-Friendly
+                </button>
+
+                <button type="button" class="secondary-button mode-button"
+                    onclick="setMode('lowvision', this)">
+                    Visual Accessibility
+                </button>
+
+                <button type="button" class="secondary-button mode-button"
+                    onclick="setMode('focus', this)">
+                    Focus Mode
+                </button>
+
+                <button type="button" class="secondary-button mode-button"
+                    onclick="setMode('contrast', this)">
+                    High Contrast
+                </button>
+
+                <button type="button" class="secondary-button"
+                    onclick="resetReading()">
+                    Reset Reading
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FONT CONTROLS -->
+        <div class="assistant-card">
+
+            <h3>Font and Reading Size</h3>
+
+            <p>Current font size:
+                <span id="fontSizeLabel">18px</span>
+            </p>
+
+            <div class="assistant-actions">
+
+                <button type="button" class="secondary-button" onclick="changeFont(-2)">
+                    A-
+                </button>
+
+                <button type="button" class="secondary-button" onclick="changeFont(2)">
+                    A+
+                </button>
+
+                <select id="fontSizeSelect" onchange="setExactFont(this.value)">
+                    <option value="14">14px</option>
+                    <option value="16">16px</option>
+                    <option value="18" selected>18px</option>
+                    <option value="20">20px</option>
+                    <option value="22">22px</option>
+                    <option value="24">24px</option>
+                    <option value="28">28px</option>
+                    <option value="32">32px</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- TEXT TO SPEECH -->
+        <div class="assistant-card">
+
+            <h3>Text-to-Speech</h3>
+
+            <p>Listen to your study material.</p>
+
+            <label for="voiceSelect">Choose Voice</label>
+
+            <select id="voiceSelect">
+                <option value="">Default Voice</option>
+            </select>
+
+            <p>Speech Speed:
+                <span id="speechSpeedLabel">Normal</span>
+            </p>
+
+            <div class="assistant-actions">
+
+                <button type="button" class="secondary-button"
+                    onclick="setSpeechRate(0.75, 'Slow', this)">
+                    Slow
+                </button>
+
+                <button type="button" class="secondary-button speed-button"
+                    onclick="setSpeechRate(1, 'Normal', this)">
+                    Normal
+                </button>
+
+                <button type="button" class="secondary-button"
+                    onclick="setSpeechRate(1.25, 'Fast', this)">
+                    Fast
+                </button>
+
+            </div>
+
+            <div class="assistant-actions">
+
+                <button type="button" class="primary-button" onclick="readAloud()">
+                    Read Aloud
+                </button>
+
+                <button type="button" class="secondary-button" onclick="pauseResumeReading()">
+                    Pause / Resume
+                </button>
+
+                <button type="button" class="secondary-button" onclick="stopReading()">
+                    Stop
+                </button>
+
+            </div>
+
+            <p id="ttsStatus" aria-live="polite"></p>
+
+        </div>
+
+
+        <!-- READING DISPLAY -->
+        <div class="assistant-card">
+
+            <h3>Your Reading Area</h3>
+
+            <p>
+                Current font size:
+                <span id="readingAreaFontLabel">18px</span>
+            </p>
+
+            <div id="readingBox" style="display:none;">
+
+                <div id="focusControls" class="assistant-actions">
+
+                    <button type="button" class="secondary-button"
+                        onclick="moveFocusLine(-1)">
+                        Previous Sentence
+                    </button>
+
+                    <button type="button" class="secondary-button"
+                        onclick="moveFocusLine(1)">
+                        Next Sentence
+                    </button>
+
                 </div>
 
-                <textarea id="studyInput" placeholder="Or paste / type your notes, textbook paragraph, or article here..."></textarea>
+                <p id="focusLineStatus" aria-live="polite"></p>
 
-                <div class="action-row">
-                    <button type="button" class="primary-button" onclick="displayText()">Display &amp; Start Studying</button>
-                    <button type="button" class="secondary-button" onclick="loadSampleText()">Load Sample Text</button>
-                    <button type="button" class="secondary-button" onclick="sendToAssistant()">Send to Study Assistant ↓</button>
-                </div>
-
-                <div class="reading-output" id="readingBox">
-
-                    <!-- READING AREA HEADER WITH FONT SIZE CONTROLS -->
-                    <div class="reading-area-header">
-                        <h3>Reading Area</h3>
-
-                        <div class="reading-font-controls">
-                            <span class="control-status" id="readingAreaFontLabel">18px</span>
-                            <button type="button" onclick="changeFont(-2)" aria-label="Decrease reading font size">A-</button>
-                            <select id="fontSizeSelect" class="reading-font-select" onchange="setExactFont(this.value)" aria-label="Choose reading font size">
-                                <option value="14">14px</option>
-                                <option value="16">16px</option>
-                                <option value="18" selected>18px (Default)</option>
-                                <option value="22">22px (Large)</option>
-                                <option value="26">26px (Extra Large)</option>
-                                <option value="28">28px (Low Vision)</option>
-                                <option value="32">32px</option>
-                                <option value="36">36px</option>
-                            </select>
-                            <button type="button" onclick="changeFont(2)" aria-label="Increase reading font size">A+</button>
-                        </div>
-                    </div>
-
-                    <!-- FOCUS MODE STEPPER -->
-                    <div class="focus-controls" id="focusControls">
-                        <span id="focusLineStatus">Line 1</span>
-                        <div>
-                            <button type="button" class="secondary-button" onclick="moveFocusLine(-1)">◀ Prev Line</button>
-                            <button type="button" class="secondary-button" onclick="moveFocusLine(1)">Next Line ▶</button>
-                        </div>
-                    </div>
-
-                    <div id="readingContent"></div>
+                <div id="readingContent">
+                    Your study material will appear here.
                 </div>
 
             </div>
@@ -156,49 +256,107 @@
     </section>
 
 
-    <!-- STUDY ASSISTANT & INTERACTIVE QUIZZES -->
-    <section class="assistant-section" id="assistant">
+    <!-- STUDY ASSISTANT -->
+    <section class="workspace-section" id="studyAssistant">
 
         <div class="section-heading">
-            <span class="section-tag">STUDY ASSISTANT &amp; QUIZZES</span>
-            <h2>Understand Topics &amp; Test Yourself</h2>
-            <p>
-                Upload a file or paste your notes to simplify hard words,
-                summarize key points, or create an interactive quiz.
-            </p>
+            <p class="hero-tag">SMART LEARNING SUPPORT</p>
+            <h2>Study Assistant</h2>
+            <p>Understand your study material, edit your notes and practise with interactive quizzes.</p>
         </div>
 
-        <div class="assistant-container">
+        <div class="assistant-card">
 
-            <h3>Add Notes for Assistant</h3>
+            <h3>Enter Your Study Material</h3>
 
-            <div class="file-upload-box">
-                <div class="file-upload-info">
-                    <strong>📁 Upload File for Assistant</strong>
-                    <span id="aiFileStatus">Supports .txt, .md, .csv, .html, .json files</span>
-                </div>
-                <label for="aiFileInput" class="file-upload-label">Choose File</label>
-                <input
-                    type="file"
-                    id="aiFileInput"
-                    class="file-input-hidden"
-                    accept=".txt,.md,.csv,.html,.json,.log"
-                    onchange="handleFileUpload(this, 'aiInput', 'aiFileStatus', false)"
-                >
+            <p>
+                Type your notes or upload a text file to get started.
+            </p>
+
+            <input
+                type="file"
+                id="aiFileInput"
+                accept=".txt,.md,.csv,.html,.json,.log"
+                onchange="handleFileUpload(this, 'aiInput', 'aiFileStatus', false)"
+            >
+
+            <p id="aiFileStatus" aria-live="polite"></p>
+
+            <label for="aiInput">Your Study Text</label>
+
+            <textarea
+                id="aiInput"
+                rows="9"
+                placeholder="Enter your study material here. You can edit or delete sentences before generating your result..."
+            ></textarea>
+
+            <!-- EDITING OPTIONS -->
+            <div class="assistant-actions">
+
+                <button type="button" class="secondary-button"
+                    onclick="undoAIText()">
+                    ↶ Undo
+                </button>
+
+                <button type="button" class="secondary-button"
+                    onclick="clearAIText()">
+                    Clear Text
+                </button>
+
+                <button type="button" class="secondary-button"
+                    onclick="restoreAIText()">
+                    Restore Original
+                </button>
+
             </div>
 
-            <textarea id="aiInput" placeholder="Paste your study paragraph here, upload a file above, or click 'Send to Study Assistant' from Workspace..."></textarea>
+            <p id="aiEditStatus" aria-live="polite"></p>
 
-            <div class="assistant-buttons">
-                <button type="button" onclick="simplifyText()">✨ Simplify Text</button>
-                <button type="button" onclick="summarizeText()">📝 Short Summary</button>
-                <button type="button" onclick="extractKeyPoints()">📌 Key Points</button>
-                <button type="button" onclick="generateInteractiveQuiz()">❓ Interactive Quiz</button>
+
+            <!-- STUDY ASSISTANT ACTIONS -->
+            <h3>Choose What You Want to Do</h3>
+
+            <div class="assistant-actions">
+
+                <button type="button" class="primary-button"
+                    onclick="simplifyText()">
+                    Simplify Text
+                </button>
+
+                <button type="button" class="primary-button"
+                    onclick="summarizeText()">
+                    Summarize
+                </button>
+
+                <button type="button" class="primary-button"
+                    onclick="extractKeyPoints()">
+                    Extract Key Points
+                </button>
+
+                <button type="button" class="primary-button"
+                    onclick="generateInteractiveQuiz()">
+                    Generate Quiz
+                </button>
+
             </div>
 
+
+            <!-- GENERATED RESULT -->
             <div class="assistant-output">
-                <h3>Assistant Result</h3>
-                <div id="aiOutput">Your simplified explanation, summary, key points, or interactive quiz will appear here.</div>
+
+                <div class="assistant-output-heading">
+                    <h3>Generated Result</h3>
+
+                    <button type="button" class="secondary-button"
+                        onclick="clearAIOutput()">
+                        Clear Result
+                    </button>
+                </div>
+
+                <div id="aiOutput" aria-live="polite" aria-atomic="true">
+                    <p>Your generated summary, simplified text, key points or quiz will appear here.</p>
+                </div>
+
             </div>
 
         </div>
@@ -208,11 +366,11 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <h2>AccessLearn</h2>
+        <h3>AccessLearn</h3>
         <p>Learning Without Limits.</p>
-        <p>Making education accessible for everyone.</p>
-        <p class="copyright">© 2026 AccessLearn. All rights reserved.</p>
+        <p>Designed for accessible and inclusive education.</p>
     </footer>
+
 
     <script src="script.js"></script>
 

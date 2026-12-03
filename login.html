@@ -1,115 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome &amp; Login | AccessLearn</title>
+    <title>Login | AccessLearn</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="login-page-body">
+<body class="login-page">
 
-    <main class="login-wrapper">
+    <nav class="navbar">
+        <div class="logo">Access<span>Learn</span></div>
+        <div class="nav-links">
+            <a href="login.html" class="active">Login</a>
+        </div>
+    </nav>
+
+    <main class="login-container">
+
         <div class="login-card">
 
-            <div class="login-header">
-                <div class="logo">Access<span>Learn</span></div>
-                <span class="section-tag">LEARNING WITHOUT LIMITS</span>
-                <h1>Welcome! Let's Personalise Your Experience</h1>
+            <div class="login-heading">
+                <p class="hero-tag">WELCOME TO ACCESSLEARN</p>
+                <h1>Start Learning Your Way.</h1>
                 <p>
-                    Tell us your name and what reading or learning difficulty you face.
-                    The entire website will adapt automatically for you.
+                    Tell us a little about yourself so we can create
+                    a comfortable and personalised learning experience.
                 </p>
-
-                <div class="login-helper-row">
-                    <button type="button" class="secondary-button" onclick="readLoginInstructions()">
-                        🔊 Listen to Instructions
-                    </button>
-                    <button type="button" class="secondary-button" onclick="stopReading()">
-                        🔇 Stop Voice
-                    </button>
-                    <button type="button" class="secondary-button" onclick="toggleLoginContrast()">
-                        🌓 Toggle High Contrast
-                    </button>
-                </div>
             </div>
 
             <form id="loginForm" onsubmit="handleLoginSubmit(event)">
 
-                <div class="login-inputs">
-                    <div class="input-group">
-                        <label for="loginName">Your Name *</label>
-                        <input type="text" id="loginName" required placeholder="Enter your name (e.g., Aarav)">
-                    </div>
+                <div class="login-field">
+                    <label for="loginName">Your Name *</label>
+                    <input
+                        type="text"
+                        id="loginName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
 
-                    <div class="input-group">
-                        <label for="loginEmail">Email or Student ID (Optional)</label>
-                        <input type="text" id="loginEmail" placeholder="Enter email or ID (optional)">
+                <div class="login-field">
+                    <label for="loginEmail">Email Address *</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="login-field">
+                    <label>How would you like us to support your learning?</label>
+                    <p class="login-help">
+                        Select all options that are useful to you.
+                    </p>
+
+                    <div class="needs-grid">
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="dyslexia">
+                            <span>📖 Dyslexia-friendly reading</span>
+                        </label>
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="lowvision">
+                            <span>👁 Low vision support</span>
+                        </label>
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="tts">
+                            <span>🔊 Audio and text-to-speech</span>
+                        </label>
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="contrast">
+                            <span>🎨 High contrast display</span>
+                        </label>
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="focus">
+                            <span>🎯 Focus support</span>
+                        </label>
+
+                        <label class="need-option">
+                            <input type="checkbox" name="userNeed" value="standard">
+                            <span>✨ General learning support</span>
+                        </label>
+
                     </div>
                 </div>
 
-                <label class="need-heading">What difficulty or learning need do you have? *</label>
-
-                <div class="need-grid" role="radiogroup" aria-label="Select your learning or accessibility need">
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="dyslexia" required onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>📖 Dyslexia / Reading Difficulty</strong>
-                            <small>Warm cream screen, wider spacing, and separated lines</small>
-                        </span>
+                <div class="login-field">
+                    <label for="otherProblem">
+                        Anything else you would like us to know? (Optional)
                     </label>
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="lowvision" onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>👁️ Low Vision / Weak Eyesight</strong>
-                            <small>Extra-large bold text and bigger buttons everywhere</small>
-                        </span>
-                    </label>
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="tts" onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>🔊 Blind / Prefer Audio (Text-to-Speech)</strong>
-                            <small>Automatically speaks instructions &amp; adds voice shortcuts on every page</small>
-                        </span>
-                    </label>
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="contrast" onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>🌓 Light Sensitivity / Contrast Need</strong>
-                            <small>Pure black background with bright white &amp; yellow text</small>
-                        </span>
-                    </label>
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="focus" onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>🎯 ADHD / Focus Difficulty</strong>
-                            <small>Calm layout &amp; line-by-line focus reading mode</small>
-                        </span>
-                    </label>
-
-                    <label class="need-option">
-                        <input type="radio" name="userNeed" value="standard" onchange="announceSelectedNeed(this.value)">
-                        <span class="need-box">
-                            <strong>✨ No Specific Difficulty (Standard)</strong>
-                            <small>Clean default layout with all tools available anytime</small>
-                        </span>
-                    </label>
-
+                    <textarea
+                        id="otherProblem"
+                        rows="4"
+                        placeholder="Describe any other learning preferences or support you need..."
+                    ></textarea>
                 </div>
 
-                <button type="submit" class="primary-button login-submit-btn">
-                    Enter AccessLearn →
+                <button type="submit" class="primary-button login-submit">
+                    Continue to AccessLearn →
                 </button>
+
+                <p class="login-note">
+                    Your preferences will be saved in this browser
+                    to personalise your learning experience.
+                </p>
 
             </form>
 
         </div>
+
     </main>
+
+    <footer class="footer">
+        <h3>AccessLearn</h3>
+        <p>Learning Without Limits.</p>
+        <p>Designed for accessible and inclusive education.</p>
+    </footer>
 
     <script src="script.js"></script>
 
