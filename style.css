@@ -1598,3 +1598,51 @@ button:hover,
     transform: translateY(-2px);
     cursor: pointer;
 }
+/* Keyboard Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #7651A8;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+/* Improved Typography and Line Spacing */
+
+body {
+    line-height: 1.7;
+}
+
+/* Headings */
+h1 {
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+h2 {
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+h3 {
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Paragraphs */
+p {
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+/* Lists */
+li {
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* Form labels */
+label {
+    line-height: 1.6;
+}
