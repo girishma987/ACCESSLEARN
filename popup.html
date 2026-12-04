@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessLearn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            width: 370px;
+            padding: 20px;
+            background: #F5F0FA;
+            color: #403451;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            color: #76549A;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #82758F;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #59416F;
+        }
+
+        .support-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid #E5D9EF;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .support-option:hover {
+            border-color: #9875B7;
+            background: #FCF9FF;
+        }
+
+        .support-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #8761A8;
+            cursor: pointer;
+        }
+
+        .option-icon {
+            font-size: 22px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .option-details {
+            flex: 1;
+        }
+
+        .option-details h3 {
+            font-size: 14px;
+            color: #49365E;
+        }
+
+        .option-details p {
+            font-size: 11px;
+            color: #887D94;
+            margin-top: 3px;
+        }
+
+        #applySupport {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #8060A1;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        #applySupport:hover {
+            background: #694887;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #E3D8EB;
+            margin: 20px 0;
+        }
+
+        .quick-tools {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #E5D9EF;
+        }
+
+        .quick-tools h3 {
+            font-size: 15px;
+            color: #59416F;
+            margin-bottom: 12px;
+        }
+
+        .speed-label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: #71627E;
+        }
+
+        #speechSpeed {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #D9CBE5;
+            border-radius: 8px;
+            background: #FCFAFF;
+            color: #49365E;
+            margin-bottom: 12px;
+        }
+
+        .tool-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .tool-buttons button {
+            flex: 1;
+            padding: 10px 5px;
+            border: none;
+            border-radius: 8px;
+            background: #EEE5F5;
+            color: #62477C;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tool-buttons button:hover {
+            background: #DCCBEA;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: #988BA4;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>AccessLearn</h2>
+        <p>Learning Without Limits</p>
+    </div>
+
+    <h3 class="section-title">Choose Your Support</h3>
+
+    <label class="support-option">
+        <input type="radio" name="support" value="dyslexia">
+        <span class="option-icon">📖</span>
+        <span class="option-details">
+            <h3>Dyslexia Support</h3>
+            <p>Warm cream background and comfortable spacing</p>
+        </span>
+    </label>
+
+    <label class="support-option">
+        <input type="radio" name="support" value="lowVision">
+        <span class="option-icon">👁️</span>
+        <span class="option-details">
+            <h3>Low Vision Support</h3>
+            <p>Larger text and clearer content</p>
+        </span>
+    </label>
+
+    <label class="support-option">
+        <input type="radio" name="support" value="focus">
+        <span class="option-icon">🎯</span>
+        <span class="option-details">
+            <h3>Focus Mode</h3>
+            <p>Clean, centered and distraction-free reading</p>
+        </span>
+    </label>
+
+    <label class="support-option">
+        <input type="radio" name="support" value="highContrast">
+        <span class="option-icon">◐</span>
+        <span class="option-details">
+            <h3>High Contrast</h3>
+            <p>Bright yellow text on a black background</p>
+        </span>
+    </label>
+
+    <label class="support-option">
+        <input type="radio" name="support" value="textToSpeech">
+        <span class="option-icon">🔊</span>
+        <span class="option-details">
+            <h3>Text to Speech</h3>
+            <p>Listen to webpage content aloud</p>
+        </span>
+    </label>
+
+    <button id="applySupport">Apply Support</button>
+
+    <hr class="divider">
+
+    <div class="quick-tools">
+        <h3>Quick Tools</h3>
+
+        <label class="speed-label" for="speechSpeed">
+            Reading Speed
+        </label>
+
+        <select id="speechSpeed">
+            <option value="0.8">Slow</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.2">Medium Fast</option>
+            <option value="1.5">Fast</option>
+        </select>
+
+        <div class="tool-buttons">
+            <button id="readAloud">▶ Read</button>
+            <button id="pauseReading">Ⅱ Pause</button>
+            <button id="stopReading">■ Stop</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        AccessLearn | Accessibility for Everyone
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+
+{
+  "manifest_version": 3,
+  "name": "AccessLearn",
+  "version": "1.0.0",
+  "description": "Accessibility and learning support tools for everyone.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "AccessLearn",
+    "default_popup": "popup.html"
+  }
+}
